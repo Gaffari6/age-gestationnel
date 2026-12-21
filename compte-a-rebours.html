@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compte à rebours jusqu'à la date d'accouchement (DPA)</title>
+<meta name="description" content="Compte à rebours en temps réel jusqu'à votre date prévue d'accouchement : jours, heures et minutes restantes, calculées à partir des dernières règles.">
+<link rel="canonical" href="https://gaffari6.github.io/age-gestationnel/compte-a-rebours.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🤰</span> Age-Gestationnel.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="echographies.html">Échographies</a>
+      <a href="conversion-sa-sg.html">SA ↔ SG</a>
+      <a href="compte-a-rebours.html">Compte à rebours</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Compte à rebours</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Temps réel</span>
+    <h1>Compte à rebours <em>jusqu'à la date d'accouchement</em></h1>
+    <p class="lead">Jours, heures et minutes qui vous séparent de la date prévue d'accouchement — mise à jour en direct, avec les repères des semaines clés.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre échéance</h2>
+        <div class="field">
+          <label for="mode">1. Calculer à partir de…</label>
+          <select id="mode">
+            <option value="ddr" selected>Mes dernières règles (+ cycle)</option>
+            <option value="dpa">Une date d'accouchement déjà connue</option>
+          </select>
+        </div>
+        <div class="field" id="ddrField">
+          <label for="ddr">2. Date des dernières règles</label>
+          <input type="date" id="ddr">
+        </div>
+        <div class="field" id="dpaField" style="display:none">
+          <label for="dpa">2. Date prévue d'accouchement (DPA)</label>
+          <input type="date" id="dpa">
+        </div>
+        <div class="field" id="cycleField">
+          <label for="cycle">3. Durée du cycle</label>
+          <select id="cycle">
+            <option value="21">21 jours</option><option value="22">22 jours</option>
+            <option value="23">23 jours</option><option value="24">24 jours</option>
+            <option value="25">25 jours</option><option value="26">26 jours</option>
+            <option value="27">27 jours</option><option value="28" selected>28 jours (standard)</option>
+            <option value="29">29 jours</option><option value="30">30 jours</option>
+            <option value="31">31 jours</option><option value="32">32 jours</option>
+            <option value="33">33 jours</option><option value="34">34 jours</option>
+            <option value="35">35 jours</option><option value="36">36 jours</option>
+            <option value="37">37 jours</option><option value="38">38 jours</option>
+            <option value="39">39 jours</option><option value="40">40 jours</option>
+            <option value="41">41 jours</option><option value="42">42 jours</option>
+            <option value="43">43 jours</option><option value="44">44 jours</option>
+            <option value="45">45 jours</option>
+          </select>
+        </div>
+        <button class="btn" id="start" type="button">Démarrer le compte à rebours →</button>
+        <button class="btn secondary" id="reset" type="button" style="margin-top:10px">Réinitialiser</button>
+      </div>
+
+      <div class="card">
+        <div class="result" id="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">Le compte à rebours s'affichera ici 👇</p>
+          <div id="resultBody" style="display:none">
+            <div class="countdown" id="cd">
+              <div class="cd-box"><b id="cdD">—</b><span>jours</span></div>
+              <div class="cd-box"><b id="cdH">—</b><span>heures</span></div>
+              <div class="cd-box"><b id="cdM">—</b><span>minutes</span></div>
+              <div class="cd-box"><b id="cdS">—</b><span>secondes</span></div>
+            </div>
+            <p class="sub" id="resultSub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+        <div class="notice" id="warn" style="display:none"></div>
+        <p class="hint" style="margin-top:14px;text-align:center">💡 Le décompte continue à tourner tant que cette page reste ouverte.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="card">
+      <h2>Les repères avant l'accouchement</h2>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Repère</th><th>Quand</th><th>Ce qu'il faut savoir</th></tr></thead>
+        <tbody>
+          <tr><td><strong>28 SA</strong></td><td>Début du 3ᵉ trimestre</td><td>Le bébé est viable en dehors de l'utérus</td></tr>
+          <tr><td><strong>34 SA</strong></td><td>Pré-terme</td><td>Préparer le sac, finir la préparation à la naissance</td></tr>
+          <tr><td><strong>37 SA</strong></td><td>Début de terme</td><td>L'accouchement peut survenir à tout moment</td></tr>
+          <tr><td><strong>39 SA</strong></td><td>Terme plein</td><td>Période statistiquement la plus favorable</td></tr>
+          <tr><td><strong>40 SA — DPA</strong></td><td>Date prévue</td><td>Seuls 5 % des bébés naissent exactement à cette date</td></tr>
+          <tr><td><strong>41 SA + 6</strong></td><td>Fin de terme</td><td>Monitoring et induction sont proposés</td></tr>
+          <tr><td><strong>42 SA</strong></td><td>Grossesse prolongée</td><td>La fin de la fenêtre d'accouchement spontané</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="notice">⏰ <strong>La DPA n'est pas une échéance.</strong> Un accouchement entre 37 SA et 42 SA est normal. Si vous dépassez 41 SA + 6, votre maternité vous proposera un suivi rapproché.</div>
+      <p>Besoin du détail ? Consultez le <a href="index.html">calculateur d'âge gestationnel</a>, les <a href="echographies.html">dates des échographies</a> ou le <a href="conversion-sa-sg.html">tableau de conversion SA/SG</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Age-Gestationnel.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur d'âge gestationnel</a>
+      <a href="echographies.html">Dates des échographies</a>
+      <a href="conversion-sa-sg.html">Conversion SA ↔ SG</a>
+      <a href="compte-a-rebours.html">Compte à rebours</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Age-Gestationnel.fr — Tous droits réservés · Outil indicatif, ne remplace pas le suivi médical.</div>
+</footer>
+
+<script>
+(function(){
+  var timer = null;
+  var target = null;
+
+  var modeSel = document.getElementById("mode");
+  modeSel.addEventListener("change", function(){
+    var dpa = modeSel.value === "dpa";
+    document.getElementById("ddrField").style.display = dpa ? "none" : "block";
+    document.getElementById("dpaField").style.display = dpa ? "block" : "none";
+    document.getElementById("cycleField").style.display = dpa ? "none" : "block";
+  });
+
+  function fmtDate(d){
+    var j = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+    var m = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+    return j[d.getDay()] + " " + d.getDate() + " " + m[d.getMonth()] + " " + d.getFullYear();
+  }
+
+  function tick(){
+    if(!target) return;
+    var now = new Date();
+    var diff = target.getTime() - now.getTime();
+    var warn = document.getElementById("warn");
+
+    if(diff <= 0){
+      document.getElementById("cdD").textContent = "0";
+      document.getElementById("cdH").textContent = "0";
+      document.getElementById("cdM").textContent = "0";
+      document.getElementById("cdS").textContent = "0";
+      var days = Math.abs(Math.floor(-diff / 86400000));
+      document.getElementById("resultSub").textContent =
+        "La date prévue est passée depuis " + days + " jour" + (days > 1 ? "s" : "") + ".";
+      warn.style.display = "block";
+      warn.textContent = "⏰ DPA dépassée : un suivi médical rapproché est prévu à partir de 41 SA + 6. Contactez votre maternité en cas de doute.";
+      return;
+    }
+
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff % 86400000) / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+
+    document.getElementById("cdD").textContent = d;
+    document.getElementById("cdH").textContent = (h < 10 ? "0" : "") + h;
+    document.getElementById("cdM").textContent = (m < 10 ? "0" : "") + m;
+    document.getElementById("cdS").textContent = (s < 10 ? "0" : "") + s;
+
+    var weeks = Math.floor(d / 7);
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">Soit environ<b>' + weeks + ' sem ' + (d % 7) + ' j</b></div>' +
+      '<div class="eq">Semaines d\'aménorrhée<b>' + Math.max(0, 40 - weeks) + ' SA restantes</b></div>' +
+      '<div class="eq">Date prévue<b>' + fmtDate(target) + '</b></div>';
+
+    if(d < 14 && d >= 0){
+      warn.style.display = "block";
+      warn.textContent = "🏥 Moins de 2 semaines : gardez le sac de maternité prêt et vérifiez le plan de trajet pour la maternité.";
+    } else {
+      warn.style.display = "none";
+    }
+  }
+
+  document.getElementById("start").addEventListener("click", function(){
+    var mode = modeSel.value;
+    if(mode === "ddr"){
+      var ddrStr = document.getElementById("ddr").value;
+      if(!ddrStr){ alert("Veuillez saisir la date de vos dernières règles."); return; }
+      var cycle = parseInt(document.getElementById("cycle").value, 10);
+      target = new Date(new Date(ddrStr + "T12:00:00").getTime() + (252 + cycle) * 86400000);
+    } else {
+      var dpaStr = document.getElementById("dpa").value;
+      if(!dpaStr){ alert("Veuillez saisir la date prévue d'accouchement."); return; }
+      target = new Date(dpaStr + "T14:00:00");
+    }
+
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("resultBody").style.display = "block";
+    document.getElementById("resultSub").textContent = "Date prévue d'accouchement : " + fmtDate(target);
+
+    if(timer) clearInterval(timer);
+    tick();
+    timer = setInterval(tick, 1000);
+  });
+
+  document.getElementById("reset").addEventListener("click", function(){
+    if(timer) clearInterval(timer);
+    target = null;
+    document.getElementById("ddr").value = "";
+    document.getElementById("dpa").value = "";
+    modeSel.value = "ddr";
+    document.getElementById("ddrField").style.display = "block";
+    document.getElementById("dpaField").style.display = "none";
+    document.getElementById("cycleField").style.display = "block";
+    document.getElementById("placeholder").style.display = "block";
+    document.getElementById("resultBody").style.display = "none";
+    document.getElementById("warn").style.display = "none";
+  });
+})();
+</script>
+
+</body>
+</html>

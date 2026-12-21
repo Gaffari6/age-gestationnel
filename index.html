@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur d'Âge Gestationnel et Date d'Accouchement</title>
+<meta name="description" content="Calculez l'âge gestationnel en semaines, la date prévue d'accouchement (DPA), le trimestre et le pourcentage de grossesse à partir des dernières règles ou de la date de conception.">
+<link rel="canonical" href="https://gaffari6.github.io/age-gestationnel/">
+<meta property="og:title" content="Calculateur d'Âge Gestationnel Gratuit">
+<meta property="og:description" content="DDR ou date de conception → semaines de grossesse, trimestre, DPA et calendrier semaine par semaine.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Calculateur d'Âge Gestationnel et de Date d'Accouchement",
+  "url":"https://gaffari6.github.io/age-gestationnel/",
+  "applicationCategory":"HealthApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🤰</span> Age-Gestationnel.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="echographies.html">Échographies</a>
+      <a href="conversion-sa-sg.html">SA ↔ SG</a>
+      <a href="compte-a-rebours.html">Compte à rebours</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Calculateur d'<em>Âge Gestationnel</em> et de Date d'Accouchement</h1>
+    <p class="lead">Saisissez vos dernières règles (ou la date de conception) : obtenez vos semaines de grossesse, votre trimestre, la date prévue d'accouchement et le détail du développement bébé semaine par semaine.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <!-- FORMULAIRE -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Vos informations</h2>
+
+        <div class="field">
+          <label for="mode">1. Je connais…</label>
+          <select id="mode">
+            <option value="ddr" selected>La date de mes dernières règles (DDR)</option>
+            <option value="conception">La date de conception / rapports</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="refdate" id="datelabel">2. Date des dernières règles</label>
+          <input type="date" id="refdate">
+          <p class="hint" id="datehint">Le premier jour de vos dernières règles, même si elles étaient légères.</p>
+        </div>
+
+        <div class="field" id="cycleField">
+          <label for="cycle">3. Durée habituelle de votre cycle</label>
+          <select id="cycle">
+            <option value="21">21 jours</option>
+            <option value="22">22 jours</option>
+            <option value="23">23 jours</option>
+            <option value="24">24 jours</option>
+            <option value="25">25 jours</option>
+            <option value="26">26 jours</option>
+            <option value="27">27 jours</option>
+            <option value="28" selected>28 jours (standard)</option>
+            <option value="29">29 jours</option>
+            <option value="30">30 jours</option>
+            <option value="31">31 jours</option>
+            <option value="32">32 jours</option>
+            <option value="33">33 jours</option>
+            <option value="34">34 jours</option>
+            <option value="35">35 jours</option>
+            <option value="36">36 jours</option>
+            <option value="37">37 jours</option>
+            <option value="38">38 jours</option>
+            <option value="39">39 jours</option>
+            <option value="40">40 jours</option>
+            <option value="41">41 jours</option>
+            <option value="42">42 jours</option>
+            <option value="43">43 jours</option>
+            <option value="44">44 jours</option>
+            <option value="45">45 jours</option>
+          </select>
+          <p class="hint">Un cycle long décale l'ovulation : la date d'accouchement s'adapte automatiquement.</p>
+        </div>
+
+        <button class="btn" id="calc" type="button">Calculer →</button>
+        <button class="btn secondary" id="reset" type="button" style="margin-top:10px">Réinitialiser</button>
+      </div>
+
+      <!-- RÉSULTAT -->
+      <div class="card">
+        <div class="result" id="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">Votre résultat s'affichera ici 👇<br>Indiquez vos dates puis cliquez sur « Calculer ».</p>
+          <div id="resultBody" style="display:none">
+            <div class="size" id="ga">—</div>
+            <div class="cup" id="trim">—</div>
+            <p class="sub" id="resultSub"></p>
+            <div class="equivalences" id="eqs"></div>
+            <div class="countdown" id="cd" style="display:none"></div>
+          </div>
+        </div>
+
+        <div class="notice" id="warn" style="display:none"></div>
+
+        <p class="hint" style="margin-top:14px;text-align:center">💡 « SA » = semaines d'aménorrhée (comptées depuis le 1er jour des dernières règles), la convention utilisée par les sages-femmes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOUS-OUTILS -->
+  <section class="block">
+    <h2>Autres outils gratuits du site</h2>
+    <div class="tools-cards">
+      <a class="tool-card" href="echographies.html">
+        <div class="ico">📡</div>
+        <h3>Dates des échographies</h3>
+        <p>12 SA, 22 SA et 32 SA calculées à partir de vos dernières règles.</p>
+      </a>
+      <a class="tool-card" href="conversion-sa-sg.html">
+        <div class="ico">🔁</div>
+        <h3>Conversion SA ↔ SG</h3>
+        <p>Semaines d'aménorrhée et semaines de grossesse : le tableau complet.</p>
+      </a>
+      <a class="tool-card" href="compte-a-rebours.html">
+        <div class="ico">⏳</div>
+        <h3>Compte à rebours</h3>
+        <p>Jours, heures et minutes restants avant la date prévue d'accouchement.</p>
+      </a>
+      <a class="tool-card" href="faq.html">
+        <div class="ico">❓</div>
+        <h3>FAQ grossesse</h3>
+        <p>DPA, cycles irréguliers, calcul par échographie : les réponses.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- CALENDRIER SEMAINES -->
+  <section class="block" id="calendrier">
+    <h2>Le calendrier des semaines : taille et poids du bébé</h2>
+    <div class="card">
+      <p>Du début du deuxième trimestre à la naissance, voici la <strong>taille et le poids approximatifs</strong> du bébé à chaque étape. Les valeurs indiquées sont des <strong>moyennes</strong> : un écart de ± 2 semaines est tout à fait normal, seul le suivi médical compte.</p>
+      <div class="weeks" id="weeksGrid"></div>
+      <p class="hint" style="margin-top:14px">Case jaune = semaine en cours · case verte = semaines déjà passées.</p>
+    </div>
+  </section>
+
+  <!-- CONTENU SEO -->
+  <section class="block">
+    <div class="card">
+      <h2>Comment calculer l'âge gestationnel et la date d'accouchement ?</h2>
+      <p>L'<strong>âge gestationnel</strong> s'exprime en <strong>semaines d'aménorrhée (SA)</strong> : il est compté à partir du <strong>premier jour des dernières règles</strong>, et non à partir de la conception. C'est pour cela qu'au moment de la fécondation, on compte déjà environ 2 semaines de « grossesse » — l'ovulation ayant lieu vers le 14<sup>e</sup> jour d'un cycle de 28 jours.</p>
+      <ol>
+        <li><strong>Saisissez vos dernières règles</strong> : le calcul est direct, l'âge gestationnel = jours écoulés ÷ 7.</li>
+        <li><strong>Ajustez la durée de cycle</strong> : un cycle de 35 jours repousse l'ovulation d'une semaine, et donc la date d'accouchement. Notre outil applique la règle médicale : <em>DPA = DDR + 252 jours + durée du cycle</em> (280 jours pour un cycle de 28 jours).</li>
+        <li><strong>Ou utilisez la date de conception</strong> si vous la connaissez précisément : l'outil ajoute automatiquement les 2 semaines qui précèdent la fécondation pour retrouver les semaines d'aménorrhée.</li>
+      </ol>
+      <p>Le résultat affiche les <strong>semaines + jours</strong>, le <strong>trimestre</strong>, la <strong>date prévue d'accouchement (DPA)</strong>, le <strong>pourcentage de grossesse écoulé</strong> et un compte à rebours en temps réel.</p>
+
+      <h3>À quoi sert la date prévue d'accouchement ?</h3>
+      <p>La DPA est une <strong>référence, pas une échéance</strong>. Seuls 5 % des bébés naissent pile à la date calculée : l'accouchement est considéré comme normal entre la <strong>37<sup>e</sup> et la 42<sup>e</sup> semaine</strong> d'aménorrhée. Le troisième trimestre démarre à 28 SA, et l'on parle de « terme » à partir de 37 SA.</p>
+
+      <div class="notice">
+        ⚠️ <strong>Ce calculateur est un outil d'information.</strong> Il ne remplace pas le suivi par un médecin ou une sage-femme, ni le calcul de DPA réalisé lors de la première échographie. En cas de doute, de saignement ou de douleur, contactez rapidement votre médecin.
+      </div>
+
+      <h3>Pourquoi la date peut-elle varier de quelques jours ?</h3>
+      <p>Trois raisons principales : l'<strong>ovulation tardive</strong> (cycle long ou irrégulier), une <strong>imprécision de la DDR</strong> (saignement d'implantation pris pour des règles), et les <strong>mesures échographiques</strong> qui, au premier trimestre, donnent une date plus fiable que le calcul. Si l'écart dépasse 7 jours entre votre calcul et l'échographie, c'est souvent l'échographie qui fait foi.</p>
+      <p>Vous pouvez croiser vos résultats avec nos autres outils : les <a href="echographies.html">dates clés des échographies</a>, le <a href="conversion-sa-sg.html">tableau de conversion SA/SG</a> et le <a href="compte-a-rebours.html">compte à rebours jusqu'à la DPA</a>.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq-section">
+    <h2>Questions fréquentes</h2>
+    <details>
+      <summary>Quelle différence entre SA et semaines de grossesse ?</summary>
+      <p>Les <strong>SA (semaines d'aménorrhée)</strong> sont comptées depuis le premier jour des dernières règles. Les <strong>semaines de grossesse (SG)</strong> sont comptées depuis la conception, soit 2 semaines de moins : 12 SA = 10 SG. En France, les médecins utilisent presque toujours les SA.</p>
+    </details>
+    <details>
+      <summary>Comment calculer la date d'accouchement avec un cycle irrégulier ?</summary>
+      <p>La méthode la plus simple : <strong>DPA = DDR + 280 jours</strong> pour un cycle de 28 jours. Pour un cycle plus long, ajoutez la différence : un cycle de 35 jours donne DPA = DDR + 287 jours. C'est exactement ce que fait ce calculateur quand vous sélectionnez la durée de votre cycle.</p>
+    </details>
+    <details>
+      <summary>Pourquoi la grossesse est-elle déjà à 2 semaines le jour de la conception ?</summary>
+      <p>Parce que le décompte officiel part des dernières règles, pas de la fécondation. L'ovulation intervient environ 14 jours après le début des règles : au moment de la conception, le corps est donc déjà « en retard » de 2 semaines dans le comptage médical.</p>
+    </details>
+    <details>
+      <summary>Mon calcul diffère de l'échographie de 10 jours, que faire ?</summary>
+      <p>Au premier trimestre (avant 14 SA), la mesure de la <strong>taille occipito-frontale (TOF)</strong> est très fiable : si l'écart dépasse 7 jours, c'est généralement la date échographique qui est retenue. Discutez-en avec votre médecin ou sage-femme : il ajustera la DPA.</p>
+    </details>
+    <details>
+      <summary>À partir de quand est-on considérée à terme ?</summary>
+      <p>La grossesse est dite <strong>à terme</strong> entre <strong>37 SA et 42 SA</strong>. Le terme est « précoce » de 37 à 38 SA + 6, « pleinement à terme » de 39 à 41 SA, et « tardif » à partir de 41 SA + 6. L'accouchement spontané reste majoritaire jusqu'à 41 SA.</p>
+    </details>
+    <details>
+      <summary>Les semaines de grossesse commencent-elles le même jour que les SA ?</summary>
+      <p>Non : les SG démarrent 2 semaines après les SA. Beaux sites et applications anglo-saxones parlent en « weeks pregnant » (= SG), ce qui explique les décalages de 2 semaines que l'on retrouve parfois en comparant les sources.</p>
+    </details>
+    <details>
+      <summary>Puis-je utiliser ce calculateur si je suis à plusieurs cycles d'essai ?</summary>
+      <p>Il est conçu pour une grossesse confirmée, à partir de la date des dernières règles. Il ne prédit pas l'ovulation ni la fertilité : pour cela, il faudrait un suivi de cycle complet (températures, tests d'ovulation).</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Age-Gestationnel.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur, vos dates ne quittent jamais votre appareil.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur d'âge gestationnel</a>
+      <a href="echographies.html">Dates des échographies</a>
+      <a href="conversion-sa-sg.html">Conversion SA ↔ SG</a>
+      <a href="compte-a-rebours.html">Compte à rebours</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Age-Gestationnel.fr — Tous droits réservés · Outil indicatif, ne remplace pas le suivi médical.</div>
+</footer>
+
+<script>
+(function(){
+  // Taille et poids approximatifs (sem4 → sem 42)
+  var BABY = [
+    [4,"2 mm","< 1 g"],[5,"4 mm","1 g"],[6,"6 mm","2 g"],[7,"10 mm","4 g"],
+    [8,"16 mm","8 g"],[9,"22 mm","13 g"],[10,"31 mm","25 g"],[11,"41 mm","45 g"],
+    [12,"54 mm","75 g"],[13,"70 mm","115 g"],[14,"87 mm","150 g"],[15,"103 mm","200 g"],
+    [16,"120 mm","260 g"],[17,"137 mm","340 g"],[18,"154 mm","430 g"],[19,"171 mm","530 g"],
+    [20,"187 mm","650 g"],[21,"203 mm","780 g"],[22,"219 mm","920 g"],[23,"235 mm","1 080 g"],
+    [24,"250 mm","1 250 g"],[25,"266 mm","1 450 g"],[26,"281 mm","1 650 g"],[27,"296 mm","1 900 g"],
+    [28,"311 mm","2 200 g"],[29,"326 mm","2 500 g"],[30,"341 mm","2 850 g"],[31,"356 mm","3 200 g"],
+    [32,"371 mm","3 600 g"],[33,"386 mm","4 000 g"],[34,"401 mm","4 400 g"],[35,"416 mm","4 750 g"],
+    [36,"431 mm","5 100 g"],[37,"446 mm","5 400 g"],[38,"461 mm","5 650 g"],[39,"476 mm","5 800 g"],
+    [40,"491 mm","5 950 g"],[41,"501 mm","6 050 g"],[42,"511 mm","6 150 g"]
+  ];
+
+  var modeSel = document.getElementById("mode");
+  var cycleField = document.getElementById("cycleField");
+
+  modeSel.addEventListener("change", function(){
+    var conc = modeSel.value === "conception";
+    document.getElementById("datelabel").textContent = conc ? "2. Date de conception" : "2. Date des dernières règles";
+    document.getElementById("datehint").textContent = conc ?
+      "Le jour exact du rapport ayant conduit à la grossesse (si connu)." :
+      "Le premier jour de vos dernières règles, même si elles étaient légères.";
+    cycleField.style.display = conc ? "none" : "block";
+  });
+
+  function fmtDate(d){
+    var j = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+    var m = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+    return j[d.getDay()] + " " + d.getDate() + " " + m[d.getMonth()] + " " + d.getFullYear();
+  }
+
+  function render(){
+    var dateStr = document.getElementById("refdate").value;
+    var warn = document.getElementById("warn");
+    if(!dateStr){ alert("Veuillez saisir une date."); return; }
+
+    var mode = modeSel.value;
+    var cycle = parseInt(document.getElementById("cycle").value, 10);
+    var ref = new Date(dateStr + "T12:00:00");
+    var today = new Date(); today.setHours(12,0,0,0);
+
+    if(ref > today){
+      warn.style.display = "block";
+      warn.textContent = "⚠️ La date saisie est dans le futur : vérifiez votre saisie.";
+      return;
+    }
+
+    var gaDays, dpa;
+    if(mode === "ddr"){
+      gaDays = Math.round((today - ref) / 86400000);
+      dpa = new Date(ref.getTime() + (252 + cycle) * 86400000);
+    } else {
+      gaDays = Math.round((today - ref) / 86400000) + 14;
+      dpa = new Date(ref.getTime() + 266 * 86400000);
+    }
+
+    if(gaDays < 0){
+      warn.style.display = "block";
+      warn.textContent = "⚠️ La date est dans le futur ou la grossesse n'est pas encore déclarable par ce calcul.";
+      return;
+    }
+
+    var weeks = Math.floor(gaDays / 7);
+    var days = gaDays % 7;
+    var trim = weeks < 14 ? "1ᵉʳ trimestre" : (weeks < 28 ? "2ᵉ trimestre" : "3ᵉ trimestre");
+    var pct = Math.round((gaDays / 280) * 1000) / 10;
+    var leftDays = Math.round((dpa - today) / 86400000);
+    var leftWeeks = Math.floor(Math.max(0, leftDays) / 7);
+    var leftRest = Math.max(0, leftDays) % 7;
+
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("resultBody").style.display = "block";
+
+    document.getElementById("ga").textContent = weeks + " SA + " + days + " j";
+    document.getElementById("trim").textContent = trim + " · " + Math.min(100, pct) + " % de la grossesse";
+
+    document.getElementById("resultSub").textContent =
+      (mode === "ddr" ? "Dernières règles le " : "Conception le ") + fmtDate(ref) +
+      " · " + weeks + " semaines et " + days + " jours.";
+
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">Date prévue d\'accouchement<b>' + fmtDate(dpa) + '</b></div>' +
+      '<div class="eq">Il reste<b>' + (leftDays < 0 ? "—" : leftDays + " jours") + '</b></div>' +
+      '<div class="eq">Soit<b>' + (leftDays < 0 ? "—" : leftWeeks + " sem " + leftRest + " j") + '</b></div>' +
+      '<div class="eq">Semaines de grossesse (SG)<b>' + Math.max(0, weeks - 2) + ' SG</b></div>';
+
+    var cd = document.getElementById("cd");
+    if(leftDays < 0){
+      cd.style.display = "flex";
+      cd.innerHTML = '<div class="cd-box"><b>' + Math.abs(leftDays) + '</b><span>jours depuis la DPA</span></div>';
+      warn.style.display = "block";
+      warn.textContent = "⏰ La date prévue est dépassée : à partir de 41 SA + 6, le suivi médical rapproché (monitoring, induction) est proposé.";
+    } else {
+      cd.style.display = "flex";
+      cd.innerHTML =
+        '<div class="cd-box"><b>' + leftWeeks + '</b><span>semaines</span></div>' +
+        '<div class="cd-box"><b>' + leftRest + '</b><span>jours</span></div>' +
+        '<div class="cd-box"><b>' + leftDays + '</b><span>jours au total</span></div>';
+      if(weeks >= 37 && weeks < 42){
+        warn.style.display = "block";
+        warn.textContent = "🎉 Vous êtes à terme : l'accouchement peut survenir à tout moment d'ici la DPA + 2 semaines.";
+      } else if(weeks < 37 && weeks >= 34){
+        warn.style.display = "block";
+        warn.textContent = "⏳ Bientôt à terme (37 SA). Préparez votre sac de maternité et votre plan de naissance.";
+      } else {
+        warn.style.display = "none";
+      }
+    }
+
+    // Calendrier des semaines
+    var grid = document.getElementById("weeksGrid");
+    var html = "";
+    for(var i = 0; i < BABY.length; i++){
+      var w = BABY[i][0];
+      var cls = w < weeks ? "week done" : (w === weeks ? "week now" : "week");
+      html += '<div class="' + cls + '"><b>Semaine ' + w + '</b><span class="num">' + BABY[i][1] + '</span><br>' + BABY[i][2] + '</div>';
+    }
+    grid.innerHTML = html;
+
+    if(window.innerWidth < 760){
+      document.getElementById("result").scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  }
+
+  document.getElementById("calc").addEventListener("click", render);
+  document.getElementById("reset").addEventListener("click", function(){
+    document.getElementById("refdate").value = "";
+    modeSel.value = "ddr";
+    document.getElementById("cycle").value = "28";
+    cycleField.style.display = "block";
+    document.getElementById("datelabel").textContent = "2. Date des dernières règles";
+    document.getElementById("datehint").textContent = "Le premier jour de vos dernières règles, même si elles étaient légères.";
+    document.getElementById("placeholder").style.display = "block";
+    document.getElementById("resultBody").style.display = "none";
+    document.getElementById("warn").style.display = "none";
+  });
+})();
+</script>
+
+</body>
+</html>

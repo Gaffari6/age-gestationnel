@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversion SA / SG : semaines d'aménorrhée et semaines de grossesse</title>
+<meta name="description" content="Tableau de conversion complet entre semaines d'aménorrhée (SA) et semaines de grossesse (SG), avec trimestres, terme et correspondances en jours.">
+<link rel="canonical" href="https://gaffari6.github.io/age-gestationnel/conversion-sa-sg.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🤰</span> Age-Gestationnel.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="echographies.html">Échographies</a>
+      <a href="conversion-sa-sg.html">SA ↔ SG</a>
+      <a href="compte-a-rebours.html">Compte à rebours</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Conversion SA ↔ SG</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Tableau de conversion</span>
+    <h1>Conversion <em>SA ↔ SG</em> : les deux systèmes expliqués</h1>
+    <p class="lead">SA = semaines d'aménorrhée (depuis les dernières règles), SG = semaines de grossesse (depuis la conception). L'écart est toujours de 2 semaines : le tableau complet ci-dessous.</p>
+  </div>
+
+  <section class="block">
+    <div class="card">
+      <h2 style="font-size:1.3rem">Convertisseur rapide</h2>
+      <div class="field" style="max-width:520px">
+        <label for="sa">Je suis à… (semaines d'aménorrhée — SA)</label>
+        <input type="number" id="sa" min="1" max="42" step="1" placeholder="Ex : 24" inputmode="numeric">
+        <p class="hint">Saisissez le nombre de semaines affiché sur votre compte-rendu d'échographie.</p>
+      </div>
+      <div class="result" id="result">
+        <div class="size" id="sg">— SG</div>
+        <div class="cup" id="trim">Entrez un nombre de SA</div>
+        <p class="sub" id="sub"></p>
+        <div class="equivalences" id="eqs"></div>
+      </div>
+      <div class="notice" id="warn" style="display:none"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.3rem">Tableau de conversion complet</h2>
+      <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>SA<br>(depuis les règles)</th><th>SG<br>(depuis la conception)</th><th>Jours</th><th>Étape</th></tr>
+        </thead>
+        <tbody id="convBody"></tbody>
+      </table>
+      </div>
+      <p class="hint" style="margin-top:12px">Règle simple : <strong>SG = SA − 2</strong> et <strong>SA = SG + 2</strong>. Les applications anglo-saxones affichent presque toujours les SG : ajoutez 2 semaines pour retrouver vos SA françaises.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.3rem">Repères clés de la grossesse</h2>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Moment</th><th>SA</th><th>SG</th><th>Signification</th></tr></thead>
+        <tbody>
+          <tr><td>Conception</td><td>2 SA</td><td>0 SG</td><td>Ovulation et fécondation</td></tr>
+          <tr><td>Implantation</td><td>3 SA</td><td>1 SG</td><td>L'œuf se fixe à l'utérus</td></tr>
+          <tr><td>Test de grossesse fiable</td><td>4-5 SA</td><td>2-3 SG</td><td>Beta-hCG détectable</td></tr>
+          <tr><td>Fin du 1ᵉʳ trimestre</td><td>14 SA</td><td>12 SG</td><td>Début du 2ᵉ trimestre</td></tr>
+          <tr><td>Échographie morphologique</td><td>22 SA</td><td>20 SG</td><td>Anatomie complète</td></tr>
+          <tr><td>Début du 3ᵉ trimestre</td><td>28 SA</td><td>26 SG</td><td>Viabilité extra-utérine</td></tr>
+          <tr><td>Début de terme</td><td>37 SA</td><td>35 SG</td><td>Accouchement possible</td></tr>
+          <tr><td>Date prévue d'accouchement</td><td>40 SA</td><td>38 SG</td><td>DPA, 280 jours après les règles</td></tr>
+          <tr><td>Grossesse prolongée</td><td>42 SA</td><td>40 SG</td><td>Fin de la fenêtre d'accouchement</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.3rem">Pourquoi deux systèmes de comptage ?</h2>
+      <p>Les <strong>semaines d'aménorrhée (SA)</strong> sont nées de la simplicité : au XIX<sup>e</sup> siècle, les sages-femmes pouvaient compter depuis le premier jour des règles, une date que la patiente connaît toujours. Les <strong>semaines de grossesse (SG)</strong>, elles, partent de la conception — plus logique biologiquement, mais impossible à dater avec précision en pratique courante.</p>
+      <p>C'est pourquoi la France, l'Allemagne et la plupart des pays européens utilisent les SA, tandis que de nombreux sites et applications anglo-saxones affichent les SG. Face à un résultat qui « ne tombe pas juste », vérifiez toujours de quel système il s'agit : <strong>un décalage exact de 2 semaines est normal</strong>, pas une erreur de calcul.</p>
+      <p style="text-align:center;margin-top:18px"><a class="btn" style="width:auto;display:inline-block;text-decoration:none" href="index.html">Calculer mon âge gestationnel →</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Age-Gestationnel.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur d'âge gestationnel</a>
+      <a href="echographies.html">Dates des échographies</a>
+      <a href="conversion-sa-sg.html">Conversion SA ↔ SG</a>
+      <a href="compte-a-rebours.html">Compte à rebours</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Age-Gestationnel.fr — Tous droits réservés · Outil indicatif, ne remplace pas le suivi médical.</div>
+</footer>
+
+<script>
+(function(){
+  // Tableau SA 4 → 42
+  var body = document.getElementById("convBody");
+  var rows = "";
+  for(var sa = 4; sa <= 42; sa++){
+    var sg = sa - 2;
+    var etape;
+    if(sa < 14) etape = "1ᵉʳ trimestre";
+    else if(sa < 28) etape = "2ᵉ trimestre";
+    else if(sa < 37) etape = "3ᵉ trimestre";
+    else if(sa < 42) etape = "À terme ✅";
+    else etape = "Grossesse prolongée";
+    if(sa === 40) etape = "Date prévue d'accouchement 🎯";
+    rows += '<tr><td><strong>' + sa + ' SA</strong></td><td>' + sg + ' SG</td><td>' + (sa * 7) + ' jours</td><td>' + etape + '</td></tr>';
+  }
+  body.innerHTML = rows;
+
+  function render(){
+    var sa = parseInt(document.getElementById("sa").value, 10);
+    var warn = document.getElementById("warn");
+    if(isNaN(sa) || sa < 1 || sa > 44){
+      document.getElementById("sg").textContent = "— SG";
+      document.getElementById("trim").textContent = "Entrez un nombre de SA valide (1 à 44)";
+      document.getElementById("sub").textContent = "";
+      document.getElementById("eqs").innerHTML = "";
+      warn.style.display = "none";
+      return;
+    }
+    var sg = sa - 2;
+    var trim = sa < 14 ? "1ᵉʳ trimestre" : sa < 28 ? "2ᵉ trimestre" : sa < 37 ? "3ᵉ trimestre" : sa < 42 ? "À terme" : "Grossesse prolongée";
+
+    document.getElementById("sg").textContent = sg + " SG";
+    document.getElementById("trim").textContent = trim;
+    document.getElementById("sub").textContent =
+      sa + " semaines d'aménorrhée = " + sg + " semaines de grossesse = " + (sa * 7) + " jours depuis vos dernières règles.";
+
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">Jours depuis les règles<b>' + (sa * 7) + ' j</b></div>' +
+      '<div class="eq">Jours depuis la conception<b>' + (sg * 7) + ' j</b></div>' +
+      '<div class="eq">Jours avant la DPA<b>' + Math.max(0, (40 - sa) * 7) + ' j</b></div>' +
+      '<div class="eq">Échographie repère<b>' + (sa >= 11 && sa <= 14 ? "1ʳᵉ trimestre" : sa >= 20 && sa <= 24 ? "Morphologie" : sa >= 30 && sa <= 34 ? "Croissance" : "—") + '</b></div>';
+
+    warn.style.display = "block";
+    if(sa < 37) warn.textContent = "💡 " + (37 - sa) + " semaines avant le début du terme (37 SA).";
+    else if(sa < 42) warn.textContent = "🎉 Vous êtes à terme : l'accouchement est possible jusqu'à 42 SA.";
+    else warn.textContent = "⏰ Au-delà de 42 SA, un suivi médical rapproché (monitoring, induction) est proposé.";
+  }
+
+  document.getElementById("sa").addEventListener("input", render);
+  render();
+})();
+</script>
+
+</body>
+</html>

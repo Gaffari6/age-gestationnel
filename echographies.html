@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dates des échographies : 12 SA, 22 SA et 32 SA calculées</title>
+<meta name="description" content="Calculez les dates de vos échographies prénatales (1er trimestre, morphologie 22 SA, croissance 32 SA) à partir de vos dernières règles.">
+<link rel="canonical" href="https://gaffari6.github.io/age-gestationnel/echographies.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🤰</span> Age-Gestationnel.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="echographies.html">Échographies</a>
+      <a href="conversion-sa-sg.html">SA ↔ SG</a>
+      <a href="compte-a-rebours.html">Compte à rebours</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Dates des échographies</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Calculateur de <em>Dates d'Échographies</em> Prénatales</h1>
+    <p class="lead">Entrez vos dernières règles et votre durée de cycle : obtenez les dates de chacune des échographies clés de la grossesse, avec le terme de SA correspondant.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Vos informations</h2>
+        <div class="field">
+          <label for="ddr">1. Date des dernières règles (DDR)</label>
+          <input type="date" id="ddr">
+        </div>
+        <div class="field">
+          <label for="cycle">2. Durée habituelle du cycle</label>
+          <select id="cycle">
+            <option value="21">21 jours</option><option value="22">22 jours</option>
+            <option value="23">23 jours</option><option value="24">24 jours</option>
+            <option value="25">25 jours</option><option value="26">26 jours</option>
+            <option value="27">27 jours</option><option value="28" selected>28 jours (standard)</option>
+            <option value="29">29 jours</option><option value="30">30 jours</option>
+            <option value="31">31 jours</option><option value="32">32 jours</option>
+            <option value="33">33 jours</option><option value="34">34 jours</option>
+            <option value="35">35 jours</option><option value="36">36 jours</option>
+            <option value="37">37 jours</option><option value="38">38 jours</option>
+            <option value="39">39 jours</option><option value="40">40 jours</option>
+            <option value="41">41 jours</option><option value="42">42 jours</option>
+            <option value="43">43 jours</option><option value="44">44 jours</option>
+            <option value="45">45 jours</option>
+          </select>
+          <p class="hint">Un cycle long décale toutes les dates d'autant.</p>
+        </div>
+        <button class="btn" id="calc" type="button">Calculer mes dates →</button>
+        <button class="btn secondary" id="reset" type="button" style="margin-top:10px">Réinitialiser</button>
+      </div>
+
+      <div class="card">
+        <div class="result" id="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">Vos dates d'échographies s'afficheront ici 👇</p>
+          <div id="resultBody" style="display:none">
+            <div class="size" id="firstDate" style="font-size:2.1rem">—</div>
+            <div class="cup" id="firstLabel">1ʳᵉ échographie</div>
+            <p class="sub" id="resultSub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+        <div class="notice" id="warn" style="display:none"></div>
+        <p class="hint" style="margin-top:14px;text-align:center">💡 Les dates sont indicatives : votre sage-femme fixera le rendez-vous dans les fenêtres recommandées.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <h2>Les échographies de la grossesse</h2>
+    <div class="card">
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Échographie</th><th>SA recommandées</th><th>Ce qu'on regarde</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1ʳᵉ trimestre</strong></td><td>11 SA à 13 SA + 6</td><td>Confirmation de la grossesse, rythme cardiaque, mesure de la longueur crânio-caudale, dépistage de la trisomie 21</td></tr>
+          <tr><td><strong>Morphologie</strong></td><td>20 SA à 24 SA</td><td>Anatomie complète du bébé : cerveau, cœur, visage, membres, placenta, liquide amniotique</td></tr>
+          <tr><td><strong>Croissance</strong></td><td>30 SA à 34 SA</td><td>Poids estimé, croissance, position du placenta, quantité de liquide amniotique</td></tr>
+          <tr><td><strong>Pré-terme / terme</strong></td><td>36 SA à 38 SA</td><td>Position du bébé, estimation du poids, décision du mode d'accouchement</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="notice">📍 En France, trois échographies sont prises en charge à 100 % dans le cadre du suivi standard : <strong>12 SA, 22 SA et 32 SA</strong>. Les autres sont prescrites selon votre situation.</div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.3rem">Comment sont calculées ces dates ?</h2>
+      <p>Chaque échographie se planifie en <strong>semaines d'aménorrhée</strong>, comptées depuis le premier jour de vos dernières règles. L'outil convertit donc chaque SA en date de calendrier : <em>date = DDR + (SA × 7) − correction de cycle</em>. La correction ajoute les jours de cycle au-delà de 28, puisque l'ovulation est repoussée d'autant.</p>
+      <p>Exemple concret : avec un cycle de 30 jours et des règles le 1<sup>er</sup> mars, l'échographie de 12 SA tombe environ 2 jours plus tard que dans un cycle de 28 jours. Ces deux jours, multipliés par la précision de la mesure, expliquent la plupart des écarts entre deux femmes enceintes à la même date.</p>
+      <p style="text-align:center;margin-top:18px"><a class="btn" style="width:auto;display:inline-block;text-decoration:none" href="index.html">Retour au calculateur d'âge gestationnel →</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Age-Gestationnel.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur d'âge gestationnel</a>
+      <a href="echographies.html">Dates des échographies</a>
+      <a href="conversion-sa-sg.html">Conversion SA ↔ SG</a>
+      <a href="compte-a-rebours.html">Compte à rebours</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Age-Gestationnel.fr — Tous droits réservés · Outil indicatif, ne remplace pas le suivi médical.</div>
+</footer>
+
+<script>
+(function(){
+  var EXAMS = [
+    {sa:12,  label:"Échographie du 1ᵉʳ trimestre (12 SA)", short:"12 SA"},
+    {sa:22,  label:"Échographie de morphologie (22 SA)", short:"22 SA"},
+    {sa:32,  label:"Échographie de croissance (32 SA)", short:"32 SA"},
+    {sa:37,  label:"Échographie de terme (37 SA)", short:"37 SA"}
+  ];
+
+  function fmtDate(d){
+    var j = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+    var m = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+    return j[d.getDay()] + " " + d.getDate() + " " + m[d.getMonth()] + " " + d.getFullYear();
+  }
+
+  function render(){
+    var ddrStr = document.getElementById("ddr").value;
+    var cycle = parseInt(document.getElementById("cycle").value, 10);
+    var warn = document.getElementById("warn");
+    if(!ddrStr){ alert("Veuillez saisir la date de vos dernières règles."); return; }
+
+    var ddr = new Date(ddrStr + "T12:00:00");
+    var today = new Date(); today.setHours(12,0,0,0);
+    if(ddr > today){ warn.style.display="block"; warn.textContent="⚠️ La date des dernières règles est dans le futur."; return; }
+
+    var gaDays = Math.round((today - ddr) / 86400000);
+    var weeks = Math.floor(gaDays / 7);
+    var extra = cycle - 28;
+
+    var html = "";
+    var dates = [];
+    for(var i = 0; i < EXAMS.length; i++){
+      var d = new Date(ddr.getTime() + (EXAMS[i].sa * 7 + extra) * 86400000);
+      dates.push(d);
+      var past = d < today;
+      html += '<div class="eq" style="min-width:190px">' + EXAMS[i].short +
+        '<b style="' + (past ? "color:#999" : "color:var(--primary-dark)") + '">' + fmtDate(d) + '</b>' +
+        '<span style="font-size:.75rem;color:var(--muted)">' + (past ? "✓ effectuée / dépassée" : "à planifier") + '</span></div>';
+    }
+
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("resultBody").style.display = "block";
+    document.getElementById("firstDate").textContent = fmtDate(dates[0]);
+    document.getElementById("firstLabel").textContent = "1ʳᵉ échographie · 12 SA";
+    document.getElementById("resultSub").textContent =
+      "Vous êtes à " + weeks + " SA (cycle de " + cycle + " jours) — les quatre rendez-vous calculés ci-dessous.";
+    document.getElementById("eqs").innerHTML = html;
+
+    warn.style.display = "block";
+    warn.textContent = weeks >= 12 ?
+      "📍 Vous avez déjà dépassé la fenêtre de la 1ʳᵉ échographie : si elle n'a pas été faite, parlez-en à votre médecin — elle peut encore être réalisée." :
+      "💡 Réservez la première échographie vers 11-12 SA : les praticiens demandent souvent le rendez-vous dès le test de grossesse positif.";
+
+    if(window.innerWidth < 760){
+      document.getElementById("result").scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  }
+
+  document.getElementById("calc").addEventListener("click", render);
+  document.getElementById("reset").addEventListener("click", function(){
+    document.getElementById("ddr").value = "";
+    document.getElementById("cycle").value = "28";
+    document.getElementById("placeholder").style.display = "block";
+    document.getElementById("resultBody").style.display = "none";
+    document.getElementById("warn").style.display = "none";
+  });
+})();
+</script>
+
+</body>
+</html>
